@@ -2346,3 +2346,9 @@ body::before { opacity: .42; filter: saturate(.7); }
 html, body { background: #ffffff; }
 body::before { display: none; }
 header.top::before { background: linear-gradient(180deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .88) 62%, rgba(255, 255, 255, 0) 100%); }
+
+/* ===== 2026-11-29 사용자 요청: 로고를 예전 라인업북(readdy)과 같은 글자 로고로 ===== */
+@font-face { font-family: 'LW Logo'; font-style: normal; font-weight: 400; font-display: swap; src: url(/luckywish-preview/static/fonts/playfair-logo.woff2) format('woff2'); }
+.brand-text, body:has(.home-main) .brand-text { display: inline-block; height: auto; width: auto; filter: none; font: 400 clamp(22px, 2.1vw, 30px)/1 'LW Logo', 'Playfair Display', serif; text-transform: uppercase; letter-spacing: .2em; margin-right: -.2em; color: #b8913f; white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) { .brand:hover .brand-text { color: #9c7a30; } }
+.site-menu-head .brand-text { font-size: 22px; }
