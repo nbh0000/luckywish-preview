@@ -79,6 +79,14 @@
     var mo = sm && sm.mergeOrder;
     $('[data-sum-ship]').textContent = sm ? (sm.deliveryType === 'keep' ? (sm.shippingFee ? S.won(sm.shippingFee) + ' (첫 킵 결제)' : (sm.keepFeeReason === 'paid' ? '무료 (이번 출고분 결제됨)' : '무료')) : (mo ? '무료 (합배송)' : (sm.shippingFee ? S.won(sm.shippingFee) : '무료'))) : '-';
     renderCoupons(sm);
+    var gr = $('[data-sum-grade-row]');
+    if (gr) {
+      gr.hidden = !(sm && sm.gradeDiscount);
+      $('[data-sum-grade-label]').textContent = sm && sm.gradeName ? sm.gradeName + ' 등급 할인' : '등급 할인';
+      $('[data-sum-grade]').textContent = sm && sm.gradeDiscount ? '-' + S.won(sm.gradeDiscount) : '';
+    }
+    var gh = $('[data-grade-hint]');
+    if (gh) { gh.hidden = !(sm && sm.gradeNote); gh.textContent = sm && sm.gradeNote ? sm.gradeNote : ''; }
     var pr = $('[data-sum-point-row]');
     if (pr) { pr.hidden = !(sm && sm.pointUsed); $('[data-sum-point]').textContent = sm ? '-' + sm.pointUsed.toLocaleString('ko-KR') + 'P' : ''; }
     $('[data-sum-total]').textContent = sm ? S.won(sm.total) : '-';
@@ -178,7 +186,7 @@
     var cart = S.load();
     if (!cart.length) { quote = { lines: [] }; renderLines(quote); renderSummary(null); return; }
     var wantedMerge = mergeOrderId();
-    S.api('POST', '/api/cart/quote', { lines: S.toLines(cart), deliveryType: delivery(), includeKept: includeKept(), mergeOrderId: wantedMerge, pointUse: pointUse(), couponId: couponChoice })
+    S.api('POST', '/api/cart/quote', { lines: S.toLines(cart), deliveryType: delivery(), includeKept: includeKept(), mergeOrderId: wantedMerge, pointUse: pointUse(), couponId: couponChoice, paymentMethod: payment() })
       .then(function (q) {
         if (wantedMerge && !(q.summary && q.summary.mergeOrder)) {
           S.toast('선택한 주문이 더 이상 발송 대기 상태가 아니에요', 'error');
@@ -207,7 +215,7 @@
       var dep = $('[data-depositor]');
       if (dep) dep.hidden = payment() !== 'vbank';
       syncCashReceipt();
-      syncButton();
+      refresh();
     });
   });
   var couponSelect = $('[data-coupon-select]');

@@ -497,3 +497,10 @@ body.party::before { content: ''; position: fixed; inset: 0; z-index: 1; pointer
 .draw-time, .draw-center .side-head strong, .gacha-tier { font-weight: 900; }
 .draw-time.urgent, .draw.closed .draw-time { color: var(--lw-gold); }
 .alert .alert-logo { border-radius: 50%; }
+
+/* ===== 2026-11-29 방송 사진 띄우기 (결제 알림 소스 가운데) ===== */
+.obs-photo { position: fixed; left: 50%; top: 50%; z-index: 40; margin: 0; padding: 14px 14px 12px; max-width: min(62vw, 1100px); background: var(--lw-glass, rgba(255, 251, 242, .92)); border-radius: 22px; box-shadow: 0 0 0 1.5px rgba(201, 147, 47, .55), 0 30px 70px -24px rgba(60, 50, 20, .55); transform: translate(-50%, -46%) scale(.96); opacity: 0; transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.obs-photo.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.obs-photo img { display: block; max-width: 100%; max-height: 72vh; width: auto; height: auto; margin: 0 auto; border-radius: 12px; object-fit: contain; }
+.obs-photo figcaption { margin-top: 10px; text-align: center; font: 800 clamp(18px, 2vw, 30px)/1.25 var(--f, 'Pretendard Variable', sans-serif); letter-spacing: -0.02em; color: #34402d; }
+@media (prefers-reduced-motion: reduce) { .obs-photo { transition: opacity .2s; transform: translate(-50%, -50%); } }

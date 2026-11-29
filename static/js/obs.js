@@ -553,6 +553,23 @@
     document.body.classList.toggle('has-fx', list.length > 0);
   }
 
+  // 2026-11-29 방송 사진 띄우기: 관리자가 누른 사진을 가운데에 띄우고, 내리면 사라진다
+  var photoKey = '';
+  function renderPhoto(ph) {
+    var box = document.querySelector('.obs-photo');
+    var key = ph ? ph.id + '@' + ph.at : '';
+    if (key === photoKey) return;
+    photoKey = key;
+    if (!box) { box = document.createElement('figure'); box.className = 'obs-photo'; box.innerHTML = '<img alt=""><figcaption></figcaption>'; document.body.appendChild(box); }
+    if (!ph) { box.classList.remove('on'); return; }
+    var img = box.querySelector('img');
+    var show = function () { box.querySelector('figcaption').textContent = ph.title || ''; box.querySelector('figcaption').hidden = !ph.title; box.classList.add('on'); };
+    box.classList.remove('on');
+    img.onload = show; img.onerror = function () { box.classList.remove('on'); };
+    img.src = ph.src;
+    if (img.complete && img.naturalWidth) show();
+  }
+
   function poll() {
     var url = '/obs/feed?key=' + encodeURIComponent(C.key) + '&after=' + after + (C.mode === 'side' ? '&side=1' : '&draw=1') + (C.mute ? '&mute=1' : '');
     fetch(url, { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
@@ -560,7 +577,7 @@
       failCount = 0;
       config = j.config || config;
       if (C.mute) config.sound = false;
-      if (C.mode === 'alert') { applyFx(config.fx || []); renderDraw(j.draw); }
+      if (C.mode === 'alert') { applyFx(config.fx || []); renderDraw(j.draw); renderPhoto(j.photo); }
       if (C.mode === 'side') { renderSide(j.side); renderDraw(j.draw); }
       else {
         if (after >= 0 || C.mute) (j.events || []).forEach(function (ev) { if (ev.type === 'gacha' && ev.slot) gbPending[ev.slot] = 1; queue.push(ev); });

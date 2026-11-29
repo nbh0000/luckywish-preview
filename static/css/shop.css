@@ -2352,3 +2352,8 @@ header.top::before { background: linear-gradient(180deg, rgba(255, 255, 255, .95
 .brand-text, body:has(.home-main) .brand-text { display: inline-block; height: auto; width: auto; filter: none; font: 400 clamp(22px, 2.1vw, 30px)/1 'LW Logo', 'Playfair Display', serif; text-transform: uppercase; letter-spacing: .2em; margin-right: -.2em; color: #b8913f; white-space: nowrap; }
 @media (hover: hover) and (pointer: fine) { .brand:hover .brand-text { color: #9c7a30; } }
 .site-menu-head .brand-text { font-size: 22px; }
+
+/* ===== 2026-11-29 고객 요청: 배경색을 라인업북(readdy) 배경색과 같게 ===== */
+:root { --bg: #fafdf9; }
+html, body { background: #fafdf9; }
+header.top::before { background: linear-gradient(180deg, rgba(250, 253, 249, .95) 0%, rgba(250, 253, 249, .88) 62%, rgba(250, 253, 249, 0) 100%); }
